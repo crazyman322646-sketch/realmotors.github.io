@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Realmotors — Inicio</title>
+  <link rel="stylesheet" href="estilos.css" />
+  <meta name="description" content="Realmotors - accesorios y repuestos para motos" />
+</head>
+<body>
+  <!-- Loader overlay -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-box">
+      <div class="loader-mark">R</div>
+      <div class="loader-text">Realmotors — cargando...</div>
+    </div>
+  </div>
+
+  <header class="container header">
+    <a href="inicio.html" class="brand">
+      <div class="logo">R</div>
+      <div>
+        <h1>Realmotors</h1>
+        <p>Accesorios & Repuestos</p>
+      </div>
+    </a>
+
+    <nav class="nav" aria-label="principal">
+      <a href="inicio.html" class="active">Inicio</a>
+      <a href="productos.html">Productos</a>
+      <a href="ofertas.html">Ofertas</a>
+      <a href="contactanos.html">Contáctanos</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Bienvenido a Realmotors</h2>
+        <p>Todo para tu moto: repuestos, accesorios y componentes con calidad. Navega por nuestro catálogo profesional y encuentra lo que necesitas.</p>
+        <p style="color:var(--muted);font-size:14px;margin-top:12px">Envíos, asesoría técnica y materiales confiables.</p>
+      </div>
+
+      <div class="hero-image" aria-hidden="false">
+        <!-- imagen principal - "inicio 1" -->
+        <img src="iniciomoto1.jpg" alt="Realmotors - portada" />
+      </div>
+    </section>
+
+    <section>
+      <h3 style="margin:8px 0 12px 0">Destacados</h3>
+      <div class="grid">
+        <!-- tarjeta destacada ejemplo -->
+        <div class="card">
+          <img src="Guardabarros1.jpg" alt="Guardabarros" />
+          <div class="meta">
+            <h3>Guardabarros premium</h3>
+            <p>Protección duradera y estilo — disponible en varios colores.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="llanta1.jpg" alt="Llanta" />
+          <div class="meta">
+            <h3>Llanta resistente</h3>
+            <p>Diseño para uso urbano y carretera.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="espejos1.jpg" alt="Espejos" />
+          <div class="meta">
+            <h3>Espejos universales</h3>
+            <p>Fácil instalación y excelente visibilidad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Realmotors — Todos los derechos reservados.
+    </footer>
+  </main>
+
+  <script>
+    // loader logic: mostrar al cargar y al hacer click en enlaces
+    const loader = document.getElementById('loader');
+    function showLoader(ms = 700){
+      loader.classList.add('visible');
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+    function hideLoader(){
+      loader.classList.remove('visible');
+    }
+
+    // Mostrar loader inicialmente para una transición suave
+    document.addEventListener('DOMContentLoaded', () => {
+      // mostrar por un momento y ocultar
+      setTimeout(()=> hideLoader(), 600);
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+    // Interceptar clicks en enlaces del sitio para mostrar loader antes de navegar
+    document.addEventListener('click', async (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      // navegación interna (html) -> mostrar loader
+      if (href && href.endsWith('.html') && href !== window.location.pathname.split('/').pop()){
+        e.preventDefault();
+        loader.classList.add('visible');
+        await new Promise(r=>setTimeout(r, 600));
+        window.location.href = href;
+      }
+    });
+  </script>
+</body>
+</html>

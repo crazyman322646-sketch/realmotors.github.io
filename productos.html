@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Realmotors — Productos</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <div id="loader" class="loader-overlay">
+    <div class="loader-box">
+      <div class="loader-mark">R</div>
+      <div class="loader-text">Realmotors — cargando...</div>
+    </div>
+  </div>
+
+  <header class="container header">
+    <a href="inicio.html" class="brand">
+      <div class="logo">R</div>
+      <div>
+        <h1>Realmotors</h1>
+        <p>Productos</p>
+      </div>
+    </a>
+
+    <nav class="nav" aria-label="principal">
+      <a href="inicio.html">Inicio</a>
+      <a href="productos.html" class="active">Productos</a>
+      <a href="ofertas.html">Ofertas</a>
+      <a href="contactanos.html">Contáctanos</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2 style="margin-bottom:12px">Catálogo de productos</h2>
+      <p style="color:var(--muted);margin-bottom:18px">Selecciona cualquier producto para ver detalles.</p>
+
+      <div class="grid">
+        <!-- Lista de imágenes de la carpeta (sin iniciomoto1.jpg) -->
+        <div class="card"><img src="espejos1.jpg" alt="Espejos 1"><div class="meta"><h3>Espejo 1</h3><p>Espejo lateral universal.</p></div></div>
+        <div class="card"><img src="espejos2.jpg" alt="Espejos 2"><div class="meta"><h3>Espejo 2</h3><p>Acabado cromado.</p></div></div>
+        <div class="card"><img src="espejos3.jpg" alt="Espejos 3"><div class="meta"><h3>Espejo 3</h3><p>Diseño compacto.</p></div></div>
+        <div class="card"><img src="espejos4.jpg" alt="Espejos 4"><div class="meta"><h3>Espejo 4</h3><p>Vidrio anti-reflejo.</p></div></div>
+
+        <div class="card"><img src="farola1.jpg" alt="Farola 1"><div class="meta"><h3>Farola 1</h3><p>Luz frontal potente.</p></div></div>
+        <div class="card"><img src="farola2 (2).jpg" alt="Farola 2"><div class="meta"><h3>Farola 2</h3><p>Iluminación led.</p></div></div>
+        <div class="card"><img src="farola3.jpg" alt="Farola 3"><div class="meta"><h3>Farola 3</h3><p>Alta durabilidad.</p></div></div>
+
+        <div class="card"><img src="Guardabarros1.jpg" alt="Guardabarros 1"><div class="meta"><h3>Guardabarros 1</h3><p>Protección delantera.</p></div></div>
+        <div class="card"><img src="Guardabarros2.jpg" alt="Guardabarros 2"><div class="meta"><h3>Guardabarros 2</h3><p>Acabado resistente.</p></div></div>
+        <div class="card"><img src="Guardabarros3.jpg" alt="Guardabarros 3"><div class="meta"><h3>Guardabarros 3</h3><p>Fácil montaje.</p></div></div>
+        <div class="card"><img src="Guardabarros4.jpg" alt="Guardabarros 4"><div class="meta"><h3>Guardabarros 4</h3><p>Diseño aerodinámico.</p></div></div>
+        <div class="card"><img src="Guardabarros5.jpg" alt="Guardabarros 5"><div class="meta"><h3>Guardabarros 5</h3><p>Material reforzado.</p></div></div>
+
+        <div class="card"><img src="iniciomoto1.jpg" alt="Inicio moto" style="display:none"></div> <!-- oculto solo para referencia -->
+        <div class="card"><img src="llanta1.jpg" alt="Llanta 1"><div class="meta"><h3>Llanta 1</h3><p>Rendimiento y agarre.</p></div></div>
+        <div class="card"><img src="llantas1.jpg" alt="Llantas"><div class="meta"><h3>Llantas</h3><p>Pack de llantas variadas.</p></div></div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Realmotors
+    </footer>
+  </main>
+
+  <script>
+    const loader = document.getElementById('loader');
+    document.addEventListener('DOMContentLoaded', ()=> setTimeout(()=> loader.classList.remove('visible'), 550) );
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.addEventListener('click', async (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (href && href.endsWith('.html') && href !== window.location.pathname.split('/').pop()){
+        e.preventDefault();
+        loader.classList.add('visible');
+        await new Promise(r=>setTimeout(r, 600));
+        window.location.href = href;
+      }
+    });
+  </script>
+</body>
+</html>

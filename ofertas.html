@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Realmotors — Ofertas</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <div id="loader" class="loader-overlay">
+    <div class="loader-box">
+      <div class="loader-mark">R</div>
+      <div class="loader-text">Realmotors — cargando...</div>
+    </div>
+  </div>
+
+  <header class="container header">
+    <a href="inicio.html" class="brand">
+      <div class="logo">R</div>
+      <div>
+        <h1>Realmotors</h1>
+        <p>Ofertas</p>
+      </div>
+    </a>
+
+    <nav class="nav" aria-label="principal">
+      <a href="inicio.html">Inicio</a>
+      <a href="productos.html">Productos</a>
+      <a href="ofertas.html" class="active">Ofertas</a>
+      <a href="contactanos.html">Contáctanos</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-card offers">
+      <h2>No hay ofertas disponibles</h2>
+      <p>Lo sentimos — no hay ofertas disponibles en este momento. Vuelve pronto o suscríbete para recibir notificaciones de futuras promociones.</p>
+      <p style="margin-top:12px">
+        <a href="productos.html" class="btn" style="text-decoration:none">Ver catálogo</a>
+      </p>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Realmotors
+    </footer>
+  </main>
+
+  <script>
+    const loader = document.getElementById('loader');
+    document.addEventListener('DOMContentLoaded', ()=> setTimeout(()=> loader.classList.remove('visible'), 550) );
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.addEventListener('click', async (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (href && href.endsWith('.html') && href !== window.location.pathname.split('/').pop()){
+        e.preventDefault();
+        loader.classList.add('visible');
+        await new Promise(r=>setTimeout(r, 600));
+        window.location.href = href;
+      }
+    });
+  </script>
+</body>
+</html>

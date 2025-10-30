@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Realmotors — Contáctanos</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <div id="loader" class="loader-overlay">
+    <div class="loader-box">
+      <div class="loader-mark">R</div>
+      <div class="loader-text">Realmotors — cargando...</div>
+    </div>
+  </div>
+
+  <header class="container header">
+    <a href="inicio.html" class="brand">
+      <div class="logo">R</div>
+      <div>
+        <h1>Realmotors</h1>
+        <p>Contacto</p>
+      </div>
+    </a>
+
+    <nav class="nav" aria-label="principal">
+      <a href="inicio.html">Inicio</a>
+      <a href="productos.html">Productos</a>
+      <a href="ofertas.html">Ofertas</a>
+      <a href="contactanos.html" class="active">Contáctanos</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <h2>Contáctanos</h2>
+      <p style="color:var(--muted)">Rellena el formulario y nuestro equipo te responderá lo antes posible.</p>
+
+      <form id="contactForm" class="form" onsubmit="return false;">
+        <div>
+          <label for="name">Nombre completo</label>
+          <input id="name" name="name" class="input" type="text" required placeholder="Tu nombre" />
+        </div>
+
+        <div>
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" class="input" type="email" required placeholder="ejemplo@correo.com" />
+        </div>
+
+        <div>
+          <label for="phone">Teléfono (opcional)</label>
+          <input id="phone" name="phone" class="input" type="tel" placeholder="+57 300 000 0000" />
+        </div>
+
+        <div>
+          <label for="message">Mensaje</label>
+          <textarea id="message" name="message" rows="6" class="input" required placeholder="Escribe tu consulta..."></textarea>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
+          <button id="submitBtn" class="btn" type="submit">Enviar mensaje</button>
+          <div id="status" style="color:var(--muted);font-size:13px"></div>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Realmotors
+    </footer>
+  </main>
+
+  <script>
+    const loader = document.getElementById('loader');
+    document.addEventListener('DOMContentLoaded', ()=> setTimeout(()=> loader.classList.remove('visible'), 550) );
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Envío simulado del formulario (porque no tenemos backend)
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('status');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      // Validación mínima
+      if (!form.checkValidity()){
+        status.textContent = 'Por favor completa los campos requeridos.';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+      status.textContent = '';
+
+      // Simula envío (aquí debes sustituir con fetch a tu backend si lo añades)
+      await new Promise(r=>setTimeout(r,900));
+      btn.disabled = false;
+      btn.textContent = 'Enviar mensaje';
+      status.style.color = 'var(--accent-2)';
+      status.textContent = 'Gracias — tu mensaje ha sido recibido. Te contactaremos pronto.';
+      form.reset();
+    });
+
+    // navegación con loader
+    document.addEventListener('click', async (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (href && href.endsWith('.html') && href !== window.location.pathname.split('/').pop()){
+        e.preventDefault();
+        loader.classList.add('visible');
+        await new Promise(r=>setTimeout(r, 600));
+        window.location.href = href;
+      }
+    });
+  </script>
+</body>
+</html>
